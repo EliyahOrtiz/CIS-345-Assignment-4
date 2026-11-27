@@ -10,3 +10,12 @@ _*
 /user/usys.S
 .gdbinit
 TAGS
+*.o
+*.d
+*.asm
+*.sym
+fs.img
+kernel/kernel
+user/_*
+mkfs/mkfs
+.gdbinit

@@ -7,6 +7,8 @@
 #include "proc.h"
 #include "vm.h"
 
+extern struct proc proc[NPROC];
+
 uint64
 sys_exit(void)
 {
@@ -109,4 +111,47 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+
+uint64
+sys_getprocs(void)
+{
+int count = 0;
+struct proc *p;
+
+for(p = proc; p< &proc[NPROC]; p++){
+  acquire(&p->lock);
+  if(p->state != UNUSED);
+  count++;
+  release(&p->lock);
+  }
+return count;
+}
+
+uint64
+sys_sem_init(void)
+{
+  int value;
+
+  argint(0, &value);
+  return sem_create(value);
+}
+
+uint64
+sys_sem_wait(void)
+{
+  int id;
+
+  argint(0, &id);
+  return sem_wait(id);
+}
+
+uint64
+sys_sem_signal(void)
+{
+  int id;
+
+  argint(0, &id);
+  return sem_signal(id);
 }

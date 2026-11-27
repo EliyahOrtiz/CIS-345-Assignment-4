@@ -25,6 +25,12 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
+int getprocs(void);
+int qacquire(int);
+int qrelease(int);
+int sem_init(int);
+int sem_wait(int);
+int sem_signal(int);
 
 // ulib.c
 int stat(const char *, struct stat *);

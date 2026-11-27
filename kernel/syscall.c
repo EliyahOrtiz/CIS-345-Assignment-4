@@ -102,7 +102,13 @@ extern uint64 sys_unlink(void);
 extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
+extern uint64 sys_qacquire(void);
+extern uint64 sys_qrelease(void); 
 extern uint64 sys_sync(void);
+extern uint64 sys_getprocs(void);
+extern uint64 sys_sem_init(void);
+extern uint64 sys_sem_wait(void);
+extern uint64 sys_sem_signal(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -130,6 +136,12 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+  [SYS_getprocs] = sys_getprocs,
+  [SYS_qacquire]   sys_qacquire,
+  [SYS_qrelease]   sys_qrelease,
+  [SYS_sem_init]   sys_sem_init,
+  [SYS_sem_wait]   sys_sem_wait,
+  [SYS_sem_signal] sys_sem_signal,
   // clang-format on
 };
 

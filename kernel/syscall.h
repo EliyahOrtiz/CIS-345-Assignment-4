@@ -21,3 +21,9 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_sync   22
+#define SYS_getprocs   23
+#define SYS_qacquire   24
+#define SYS_qrelease   25
+#define SYS_sem_init   26
+#define SYS_sem_wait   27
+#define SYS_sem_signal 28
